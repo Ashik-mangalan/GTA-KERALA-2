@@ -66,7 +66,7 @@ public class GtaKeralaNpcInteraction : MonoBehaviour
             {
                 if (!string.IsNullOrEmpty(missionIdToComplete))
                 {
-                    GtaKeralaMissionManager missions = FindObjectOfType<GtaKeralaMissionManager>();
+                    GtaKeralaMissionManager missions = FindFirstObjectByType<GtaKeralaMissionManager>();
                     if (missions && missions.CompleteActiveMission(missionIdToComplete) &&
                         GtaKeralaGameManager.Instance)
                         GtaKeralaGameManager.Instance.ShowLocationMessage("MISSION COMPLETE  •  " + npcName);

@@ -35,7 +35,7 @@ public class GtaKeralaPauseMenu : MonoBehaviour
 
     void EnsureEventSystem()
     {
-        EventSystem eventSystem = FindObjectOfType<EventSystem>();
+        EventSystem eventSystem = FindFirstObjectByType<EventSystem>();
         if (!eventSystem)
         {
             GameObject eventObject = new GameObject("EventSystem");
@@ -116,19 +116,19 @@ public class GtaKeralaPauseMenu : MonoBehaviour
 
     void OpenSettings()
     {
-        GtaKeralaSettingsMenu settings = FindObjectOfType<GtaKeralaSettingsMenu>();
+        GtaKeralaSettingsMenu settings = FindFirstObjectByType<GtaKeralaSettingsMenu>();
         if (settings) settings.TogglePanel();
     }
 
     void Save()
     {
-        GtaKeralaGameManager manager = FindObjectOfType<GtaKeralaGameManager>();
+        GtaKeralaGameManager manager = FindFirstObjectByType<GtaKeralaGameManager>();
         if (manager) manager.SaveGame();
     }
 
     void Load()
     {
-        GtaKeralaGameManager manager = FindObjectOfType<GtaKeralaGameManager>();
+        GtaKeralaGameManager manager = FindFirstObjectByType<GtaKeralaGameManager>();
         if (manager) manager.LoadGame();
     }
 

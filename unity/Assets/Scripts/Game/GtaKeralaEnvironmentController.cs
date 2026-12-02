@@ -27,7 +27,7 @@ public class GtaKeralaEnvironmentController : MonoBehaviour
         if (!sun) sun = RenderSettings.sun;
         if (!sun)
         {
-            Light[] lights = FindObjectsOfType<Light>();
+            Light[] lights = FindObjectsByType<Light>(FindObjectsSortMode.None);
             foreach (Light candidate in lights)
             {
                 if (candidate.type == LightType.Directional)
@@ -38,7 +38,7 @@ public class GtaKeralaEnvironmentController : MonoBehaviour
             }
         }
         if (sun) RenderSettings.sun = sun;
-        GtaKeralaPlayerController player = FindObjectOfType<GtaKeralaPlayerController>();
+        GtaKeralaPlayerController player = FindFirstObjectByType<GtaKeralaPlayerController>();
         rainFollowTarget = player ? player.transform : (Camera.main ? Camera.main.transform : transform);
         CreateRainEffect();
         ApplyEnvironment();

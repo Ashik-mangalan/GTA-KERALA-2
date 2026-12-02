@@ -38,7 +38,7 @@ public class GtaKeralaServiceLocation : MonoBehaviour
         GtaKeralaPlayerController player = other.GetComponentInParent<GtaKeralaPlayerController>();
         if (!player)
         {
-            GtaKeralaPlayerController candidate = FindObjectOfType<GtaKeralaPlayerController>();
+            GtaKeralaPlayerController candidate = FindFirstObjectByType<GtaKeralaPlayerController>();
             if (candidate && candidate.IsInVehicle && candidate.transform.root == other.transform.root)
                 player = candidate;
         }
@@ -52,7 +52,7 @@ public class GtaKeralaServiceLocation : MonoBehaviour
         GtaKeralaPlayerController player = other.GetComponentInParent<GtaKeralaPlayerController>();
         if (!player)
         {
-            GtaKeralaPlayerController candidate = FindObjectOfType<GtaKeralaPlayerController>();
+            GtaKeralaPlayerController candidate = FindFirstObjectByType<GtaKeralaPlayerController>();
             if (candidate && candidate.IsInVehicle && candidate.transform.root == other.transform.root)
                 player = candidate;
         }

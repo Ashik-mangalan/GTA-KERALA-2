@@ -18,7 +18,7 @@ public class GtaKeralaCheckpoint : MonoBehaviour
         GtaKeralaPlayerController player = other.GetComponentInParent<GtaKeralaPlayerController>();
         if (!player) return;
 
-        GtaKeralaGameManager manager = FindObjectOfType<GtaKeralaGameManager>();
+        GtaKeralaGameManager manager = FindFirstObjectByType<GtaKeralaGameManager>();
         if (!manager) return;
 
         activated = true;

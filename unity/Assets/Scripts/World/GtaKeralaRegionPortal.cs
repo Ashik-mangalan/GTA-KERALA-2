@@ -24,11 +24,11 @@ public class GtaKeralaRegionPortal : MonoBehaviour
         {
             GtaKeralaVehicle enteringVehicle = other.GetComponentInParent<GtaKeralaVehicle>();
             if (!enteringVehicle) return;
-            player = FindObjectOfType<GtaKeralaPlayerController>();
+            player = FindFirstObjectByType<GtaKeralaPlayerController>();
             if (!player || player.CurrentVehicle != enteringVehicle) return;
         }
 
-        GtaKeralaWorldStreamer streamer = FindObjectOfType<GtaKeralaWorldStreamer>();
+        GtaKeralaWorldStreamer streamer = FindFirstObjectByType<GtaKeralaWorldStreamer>();
         if (!streamer || streamer.IsLoading) return;
         used = true;
         streamer.TravelTo(destinationScene, destinationSpawn);

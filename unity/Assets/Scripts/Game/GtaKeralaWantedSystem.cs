@@ -20,13 +20,13 @@ public class GtaKeralaWantedSystem : MonoBehaviour
 
     void Awake()
     {
-        player = player ? player : FindObjectOfType<GtaKeralaPlayerController>();
+        player = player ? player : FindFirstObjectByType<GtaKeralaPlayerController>();
         BuildWantedHud();
     }
 
     void Update()
     {
-        if (!player) player = FindObjectOfType<GtaKeralaPlayerController>();
+        if (!player) player = FindFirstObjectByType<GtaKeralaPlayerController>();
         UpdateWantedHud();
         UpdatePoliceTargets();
 

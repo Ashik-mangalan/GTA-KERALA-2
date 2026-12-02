@@ -80,8 +80,8 @@ public class GtaKeralaPoliceAgent : MonoBehaviour
         float distance = toTarget.magnitude;
         if (distance <= stopDistance)
         {
-            Vector3 stoppedVelocity = Vector3.MoveTowards(body.velocity, Vector3.zero, acceleration * Time.fixedDeltaTime);
-            body.velocity = new Vector3(stoppedVelocity.x, body.velocity.y, stoppedVelocity.z);
+            Vector3 stoppedVelocity = Vector3.MoveTowards(body.linearVelocity, Vector3.zero, acceleration * Time.fixedDeltaTime);
+            body.linearVelocity = new Vector3(stoppedVelocity.x, body.linearVelocity.y, stoppedVelocity.z);
             return;
         }
 
@@ -91,7 +91,7 @@ public class GtaKeralaPoliceAgent : MonoBehaviour
 
         float speedScale = Mathf.Clamp01((distance - stopDistance) / 12f);
         Vector3 desiredVelocity = direction * pursuitSpeed * Mathf.Lerp(0.35f, 1f, speedScale);
-        Vector3 current = Vector3.ProjectOnPlane(body.velocity, Vector3.up);
+        Vector3 current = Vector3.ProjectOnPlane(body.linearVelocity, Vector3.up);
         Vector3 change = desiredVelocity - current;
         body.AddForce(Vector3.ClampMagnitude(change, acceleration * Time.fixedDeltaTime), ForceMode.VelocityChange);
     }

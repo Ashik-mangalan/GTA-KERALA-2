@@ -100,7 +100,7 @@ public class GtaKeralaSettingsMenu : MonoBehaviour
     void ChangeSensitivity(float delta)
     {
         sensitivity = Mathf.Clamp(sensitivity + delta, 0.04f, 0.3f);
-        GtaKeralaFollowCamera follow = FindObjectOfType<GtaKeralaFollowCamera>();
+        GtaKeralaFollowCamera follow = FindFirstObjectByType<GtaKeralaFollowCamera>();
         if (follow) follow.SetLookSensitivity(sensitivity);
         Save();
         RefreshLabels();
@@ -111,7 +111,7 @@ public class GtaKeralaSettingsMenu : MonoBehaviour
         ApplyQuality();
         ApplyShadows();
         AudioListener.volume = volume;
-        GtaKeralaFollowCamera follow = FindObjectOfType<GtaKeralaFollowCamera>();
+        GtaKeralaFollowCamera follow = FindFirstObjectByType<GtaKeralaFollowCamera>();
         if (follow) follow.SetLookSensitivity(sensitivity);
     }
 

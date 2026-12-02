@@ -86,7 +86,7 @@ public static class GtaKeralaProjectSetup
         Light sun = RenderSettings.sun;
         if (!sun)
         {
-            Light[] lights = Object.FindObjectsOfType<Light>();
+            Light[] lights = Object.FindObjectsByType<Light>(FindObjectsSortMode.None);
             foreach (Light candidate in lights)
             {
                 if (candidate.type == LightType.Directional)
@@ -523,20 +523,20 @@ public static class GtaKeralaProjectSetup
     {
         int errors = 0;
         if (!Camera.main) { Debug.LogError("GTA KERALA: Main Camera is missing."); errors++; }
-        if (!Object.FindObjectOfType<GtaKeralaPlayerController>()) { Debug.LogError("GTA KERALA: Player controller is missing."); errors++; }
-        if (!Object.FindObjectOfType<GtaKeralaGameManager>()) { Debug.LogError("GTA KERALA: Game manager is missing."); errors++; }
-        GtaKeralaMissionManager missionManager = Object.FindObjectOfType<GtaKeralaMissionManager>();
+        if (!Object.FindFirstObjectByType<GtaKeralaPlayerController>()) { Debug.LogError("GTA KERALA: Player controller is missing."); errors++; }
+        if (!Object.FindFirstObjectByType<GtaKeralaGameManager>()) { Debug.LogError("GTA KERALA: Game manager is missing."); errors++; }
+        GtaKeralaMissionManager missionManager = Object.FindFirstObjectByType<GtaKeralaMissionManager>();
         if (!missionManager) { Debug.LogError("GTA KERALA: Mission manager is missing."); errors++; }
         else if (missionManager.MissionCount != 16) { Debug.LogError("GTA KERALA: Expected the sixteen-stage campaign configuration."); errors++; }
-        if (!Object.FindObjectOfType<GtaKeralaEnvironmentController>()) { Debug.LogError("GTA KERALA: Environment controller is missing."); errors++; }
-        if (!Object.FindObjectOfType<GtaKeralaWantedSystem>()) { Debug.LogError("GTA KERALA: Wanted system is missing."); errors++; }
-        if (!Object.FindObjectOfType<GtaKeralaWorldStreamer>()) { Debug.LogError("GTA KERALA: World streamer is missing."); errors++; }
-        if (Object.FindObjectsOfType<GtaKeralaVehicle>().Length < 6) { Debug.LogError("GTA KERALA: Expected six player-drivable vehicle types."); errors++; }
-        if (Object.FindObjectsOfType<GtaKeralaTrafficAgent>().Length < 6) { Debug.LogError("GTA KERALA: Expected six ambient traffic agents."); errors++; }
-        if (Object.FindObjectsOfType<GtaKeralaTrafficSignal>().Length < 9) { Debug.LogError("GTA KERALA: Expected nine timed junction signal controllers."); errors++; }
-        if (Object.FindObjectsOfType<GtaKeralaServiceLocation>().Length < 4) { Debug.LogError("GTA KERALA: Expected four interactive service locations."); errors++; }
-        if (Object.FindObjectsOfType<GtaKeralaPedestrianWalker>().Length < 5) { Debug.LogError("GTA KERALA: Expected five ambient pedestrian walkers."); errors++; }
-        if (Object.FindObjectsOfType<GtaKeralaNpcInteraction>().Length < 4) { Debug.LogError("GTA KERALA: Expected four resident dialogue characters."); errors++; }
+        if (!Object.FindFirstObjectByType<GtaKeralaEnvironmentController>()) { Debug.LogError("GTA KERALA: Environment controller is missing."); errors++; }
+        if (!Object.FindFirstObjectByType<GtaKeralaWantedSystem>()) { Debug.LogError("GTA KERALA: Wanted system is missing."); errors++; }
+        if (!Object.FindFirstObjectByType<GtaKeralaWorldStreamer>()) { Debug.LogError("GTA KERALA: World streamer is missing."); errors++; }
+        if (Object.FindObjectsByType<GtaKeralaVehicle>(FindObjectsSortMode.None).Length < 6) { Debug.LogError("GTA KERALA: Expected six player-drivable vehicle types."); errors++; }
+        if (Object.FindObjectsByType<GtaKeralaTrafficAgent>(FindObjectsSortMode.None).Length < 6) { Debug.LogError("GTA KERALA: Expected six ambient traffic agents."); errors++; }
+        if (Object.FindObjectsByType<GtaKeralaTrafficSignal>(FindObjectsSortMode.None).Length < 9) { Debug.LogError("GTA KERALA: Expected nine timed junction signal controllers."); errors++; }
+        if (Object.FindObjectsByType<GtaKeralaServiceLocation>(FindObjectsSortMode.None).Length < 4) { Debug.LogError("GTA KERALA: Expected four interactive service locations."); errors++; }
+        if (Object.FindObjectsByType<GtaKeralaPedestrianWalker>(FindObjectsSortMode.None).Length < 5) { Debug.LogError("GTA KERALA: Expected five ambient pedestrian walkers."); errors++; }
+        if (Object.FindObjectsByType<GtaKeralaNpcInteraction>(FindObjectsSortMode.None).Length < 4) { Debug.LogError("GTA KERALA: Expected four resident dialogue characters."); errors++; }
 
         if (errors == 0)
         {

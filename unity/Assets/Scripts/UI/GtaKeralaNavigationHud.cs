@@ -13,7 +13,7 @@ public class GtaKeralaNavigationHud : MonoBehaviour
     {
         if (!player)
         {
-            GtaKeralaPlayerController controller = FindObjectOfType<GtaKeralaPlayerController>();
+            GtaKeralaPlayerController controller = FindFirstObjectByType<GtaKeralaPlayerController>();
             if (controller) player = controller.transform;
         }
         BuildHud();
@@ -27,7 +27,7 @@ public class GtaKeralaNavigationHud : MonoBehaviour
         {
             nextTargetRefresh = Time.unscaledTime + 0.25f;
             currentTarget = null;
-            GtaKeralaMissionTrigger[] markers = FindObjectsOfType<GtaKeralaMissionTrigger>();
+            GtaKeralaMissionTrigger[] markers = FindObjectsByType<GtaKeralaMissionTrigger>(FindObjectsSortMode.None);
             foreach (GtaKeralaMissionTrigger marker in markers)
             {
                 if (marker && marker.isActiveAndEnabled && marker.IsCurrentObjective)
@@ -40,7 +40,7 @@ public class GtaKeralaNavigationHud : MonoBehaviour
 
         if (!currentTarget)
         {
-            GtaKeralaMissionManager missions = FindObjectOfType<GtaKeralaMissionManager>();
+            GtaKeralaMissionManager missions = FindFirstObjectByType<GtaKeralaMissionManager>();
             navigationText.text = missions && missions.IsMissionCompleted
                 ? "MALAVARA  •  FREE ROAM"
                 : "OBJECTIVE  •  FIND THE MARKER";

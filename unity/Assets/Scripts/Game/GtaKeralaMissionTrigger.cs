@@ -19,7 +19,7 @@ public class GtaKeralaMissionTrigger : MonoBehaviour
 
     void Awake()
     {
-        if (!missionManager) missionManager = FindObjectOfType<GtaKeralaMissionManager>();
+        if (!missionManager) missionManager = FindFirstObjectByType<GtaKeralaMissionManager>();
         Collider trigger = GetComponent<Collider>();
         trigger.isTrigger = true;
     }
@@ -31,7 +31,7 @@ public class GtaKeralaMissionTrigger : MonoBehaviour
 
     public void RefreshState()
     {
-        if (!missionManager) missionManager = FindObjectOfType<GtaKeralaMissionManager>();
+        if (!missionManager) missionManager = FindFirstObjectByType<GtaKeralaMissionManager>();
         if (!missionManager) return;
 
         bool isCurrentObjective = !missionManager.IsMissionCompleted &&

@@ -80,7 +80,7 @@ public class GtaKeralaTrafficAgent : MonoBehaviour
         if (signalStop) targetSpeed = 0f;
 
         Vector3 desiredVelocity = desiredDirection * targetSpeed;
-        Vector3 currentVelocity = Vector3.ProjectOnPlane(body.velocity, Vector3.up);
+        Vector3 currentVelocity = Vector3.ProjectOnPlane(body.linearVelocity, Vector3.up);
         Vector3 velocityChange = desiredVelocity - currentVelocity;
         float currentAlongRoute = Vector3.Dot(currentVelocity, desiredDirection);
         float response = targetSpeed + 0.05f < currentAlongRoute ? braking : acceleration;

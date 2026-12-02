@@ -17,7 +17,7 @@ public class GtaKeralaWorldMap : MonoBehaviour
     {
         if (!player)
         {
-            GtaKeralaPlayerController controller = FindObjectOfType<GtaKeralaPlayerController>();
+            GtaKeralaPlayerController controller = FindFirstObjectByType<GtaKeralaPlayerController>();
             if (controller) player = controller.transform;
         }
         BuildMap();
@@ -28,7 +28,7 @@ public class GtaKeralaWorldMap : MonoBehaviour
         if (!panel || !panel.activeSelf || Time.unscaledTime < nextRefresh) return;
         nextRefresh = Time.unscaledTime + 0.25f;
         UpdateMarker(playerMarker, player ? player.position : Vector3.zero);
-        GtaKeralaMissionTrigger[] triggers = FindObjectsOfType<GtaKeralaMissionTrigger>();
+        GtaKeralaMissionTrigger[] triggers = FindObjectsByType<GtaKeralaMissionTrigger>(FindObjectsSortMode.None);
         Transform target = null;
         for (int i = 0; i < triggers.Length; i++)
         {

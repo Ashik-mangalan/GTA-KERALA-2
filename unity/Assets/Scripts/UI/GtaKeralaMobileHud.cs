@@ -48,7 +48,7 @@ public class GtaKeralaMobileHud : MonoBehaviour
         scaler.matchWidthOrHeight = 0.5f;
         canvasObject.AddComponent<GraphicRaycaster>();
 
-        EventSystem eventSystem = FindObjectOfType<EventSystem>();
+        EventSystem eventSystem = FindFirstObjectByType<EventSystem>();
         if (!eventSystem)
         {
             GameObject eventObject = new GameObject("EventSystem");
@@ -64,15 +64,15 @@ public class GtaKeralaMobileHud : MonoBehaviour
         CreateActionButton(root, "JUMP", new Vector2(1f, 0f), new Vector2(-105f, 95f), new Vector2(112f, 112f), true, false);
         CreateActionButton(root, "ENTER", new Vector2(1f, 0f), new Vector2(-105f, 245f), new Vector2(112f, 92f), false, true);
         CreateUtilityButton(root, "SAVE", new Vector2(0f, 1f), new Vector2(170f, -185f), new Vector2(125f, 58f),
-            () => { GtaKeralaGameManager manager = FindObjectOfType<GtaKeralaGameManager>(); if (manager) manager.SaveGame(); });
+            () => { GtaKeralaGameManager manager = FindFirstObjectByType<GtaKeralaGameManager>(); if (manager) manager.SaveGame(); });
         CreateUtilityButton(root, "LOAD", new Vector2(0f, 1f), new Vector2(310f, -185f), new Vector2(125f, 58f),
-            () => { GtaKeralaGameManager manager = FindObjectOfType<GtaKeralaGameManager>(); if (manager) manager.LoadGame(); });
+            () => { GtaKeralaGameManager manager = FindFirstObjectByType<GtaKeralaGameManager>(); if (manager) manager.LoadGame(); });
         CreateUtilityButton(root, "PAUSE", new Vector2(0f, 1f), new Vector2(450f, -185f), new Vector2(125f, 58f),
-            () => { GtaKeralaPauseMenu menu = FindObjectOfType<GtaKeralaPauseMenu>(); if (menu) menu.TogglePause(); });
+            () => { GtaKeralaPauseMenu menu = FindFirstObjectByType<GtaKeralaPauseMenu>(); if (menu) menu.TogglePause(); });
         CreateUtilityButton(root, "MAP", new Vector2(0f, 1f), new Vector2(590f, -185f), new Vector2(125f, 58f),
-            () => { GtaKeralaWorldMap map = FindObjectOfType<GtaKeralaWorldMap>(); if (map) map.ToggleMap(); });
+            () => { GtaKeralaWorldMap map = FindFirstObjectByType<GtaKeralaWorldMap>(); if (map) map.ToggleMap(); });
         CreateUtilityButton(root, "SNACK", new Vector2(0f, 1f), new Vector2(730f, -185f), new Vector2(125f, 58f),
-            () => { GtaKeralaGameManager manager = FindObjectOfType<GtaKeralaGameManager>(); if (manager) manager.UseSnack(); });
+            () => { GtaKeralaGameManager manager = FindFirstObjectByType<GtaKeralaGameManager>(); if (manager) manager.UseSnack(); });
     }
 
     void CreateLookArea(RectTransform root)

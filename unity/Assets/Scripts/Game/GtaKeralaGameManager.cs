@@ -56,10 +56,10 @@ public class GtaKeralaGameManager : MonoBehaviour
         }
 
         Instance = this;
-        player = player ? player : FindObjectOfType<GtaKeralaPlayerController>();
-        missions = missions ? missions : FindObjectOfType<GtaKeralaMissionManager>();
-        environment = environment ? environment : FindObjectOfType<GtaKeralaEnvironmentController>();
-        worldStreamer = worldStreamer ? worldStreamer : FindObjectOfType<GtaKeralaWorldStreamer>();
+        player = player ? player : FindFirstObjectByType<GtaKeralaPlayerController>();
+        missions = missions ? missions : FindFirstObjectByType<GtaKeralaMissionManager>();
+        environment = environment ? environment : FindFirstObjectByType<GtaKeralaEnvironmentController>();
+        worldStreamer = worldStreamer ? worldStreamer : FindFirstObjectByType<GtaKeralaWorldStreamer>();
         cash = Mathf.Max(0, startingCash);
         BuildHud();
     }
@@ -188,7 +188,7 @@ public class GtaKeralaGameManager : MonoBehaviour
 
     public void SaveGame()
     {
-        if (!player) player = FindObjectOfType<GtaKeralaPlayerController>();
+        if (!player) player = FindFirstObjectByType<GtaKeralaPlayerController>();
         if (!player)
         {
             ShowFeedback("SAVE FAILED: PLAYER NOT FOUND");
@@ -213,8 +213,8 @@ public class GtaKeralaGameManager : MonoBehaviour
             weather = environment ? (int)environment.Weather : 0,
             missionCompleted = missions && missions.IsMissionCompleted,
             missionProgress = missions ? missions.CompletedMissionCount : 0,
-            cashPickupCollected = FindObjectOfType<GtaKeralaCashPickup>() &&
-                FindObjectOfType<GtaKeralaCashPickup>().IsCollected,
+            cashPickupCollected = FindFirstObjectByType<GtaKeralaCashPickup>() &&
+                FindFirstObjectByType<GtaKeralaCashPickup>().IsCollected,
             regionScene = worldStreamer ? worldStreamer.CurrentRegionScene : "GTAKerala_Prototype"
         };
 
@@ -248,14 +248,14 @@ public class GtaKeralaGameManager : MonoBehaviour
                 return;
             }
 
-            if (!player) player = FindObjectOfType<GtaKeralaPlayerController>();
+            if (!player) player = FindFirstObjectByType<GtaKeralaPlayerController>();
             if (player)
             {
                 Vector3 savedPosition = new Vector3(data.px, data.py, data.pz);
                 Quaternion savedRotation = Quaternion.Euler(0f, data.yaw, 0f);
                 if (data.version >= 6 && !string.IsNullOrEmpty(data.regionScene))
                 {
-                    if (!worldStreamer) worldStreamer = FindObjectOfType<GtaKeralaWorldStreamer>();
+                    if (!worldStreamer) worldStreamer = FindFirstObjectByType<GtaKeralaWorldStreamer>();
                     if (worldStreamer) worldStreamer.TravelTo(data.regionScene, savedPosition, savedRotation);
                     else player.TeleportTo(savedPosition, savedRotation);
                 }
@@ -279,7 +279,7 @@ public class GtaKeralaGameManager : MonoBehaviour
                 environment.SetWeather(data.weather);
             }
             if (missions) missions.RestoreProgress(data.version >= 2 ? data.missionProgress : (data.missionCompleted ? 1 : 0));
-            GtaKeralaCashPickup pickup = FindObjectOfType<GtaKeralaCashPickup>();
+            GtaKeralaCashPickup pickup = FindFirstObjectByType<GtaKeralaCashPickup>();
             if (pickup) pickup.RestoreCollected(data.cashPickupCollected);
 
             ShowFeedback("GAME LOADED");

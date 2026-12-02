@@ -122,7 +122,7 @@ public class GtaKeralaPlayerController : MonoBehaviour
         if (currentVehicle) return currentVehicle;
         GtaKeralaVehicle nearest = null;
         float nearestDistance = radius;
-        GtaKeralaVehicle[] vehicles = FindObjectsOfType<GtaKeralaVehicle>();
+        GtaKeralaVehicle[] vehicles = FindObjectsByType<GtaKeralaVehicle>(FindObjectsSortMode.None);
         for (int i = 0; i < vehicles.Length; i++)
         {
             GtaKeralaVehicle vehicle = vehicles[i];
@@ -151,7 +151,7 @@ public class GtaKeralaPlayerController : MonoBehaviour
         if (!hitVehicle) return;
         nextCollisionDamageTime = Time.time + 1.25f;
         if (GtaKeralaGameManager.Instance) GtaKeralaGameManager.Instance.TakeDamage(8);
-        GtaKeralaWantedSystem wanted = FindObjectOfType<GtaKeralaWantedSystem>();
+        GtaKeralaWantedSystem wanted = FindFirstObjectByType<GtaKeralaWantedSystem>();
         if (wanted && hit.collider.GetComponentInParent<GtaKeralaTrafficAgent>())
             wanted.ReportIncident("Traffic collision");
     }
@@ -166,7 +166,7 @@ public class GtaKeralaPlayerController : MonoBehaviour
 
         GtaKeralaVehicle nearest = null;
         float nearestDistance = vehicleSearchRadius;
-        GtaKeralaVehicle[] vehicles = FindObjectsOfType<GtaKeralaVehicle>();
+        GtaKeralaVehicle[] vehicles = FindObjectsByType<GtaKeralaVehicle>(FindObjectsSortMode.None);
         foreach (GtaKeralaVehicle vehicle in vehicles)
         {
             if (!vehicle || !vehicle.isActiveAndEnabled) continue;

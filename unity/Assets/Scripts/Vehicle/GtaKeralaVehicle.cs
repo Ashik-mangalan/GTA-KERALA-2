@@ -73,7 +73,7 @@ public class GtaKeralaVehicle : MonoBehaviour
         if (driver)
         {
             if (!engineAudio.isPlaying) engineAudio.Play();
-            float speed = body ? body.velocity.magnitude : 0f;
+            float speed = body ? body.linearVelocity.magnitude : 0f;
             engineAudio.pitch = Mathf.Lerp(0.78f, 1.75f, Mathf.Clamp01(speed / 26f));
         }
         else if (engineAudio.isPlaying) engineAudio.Stop();
@@ -136,7 +136,7 @@ public class GtaKeralaVehicle : MonoBehaviour
     void FixedUpdate()
     {
         if (!driver) return;
-        float forwardSpeed = Vector3.Dot(body.velocity, transform.forward);
+        float forwardSpeed = Vector3.Dot(body.linearVelocity, transform.forward);
         float accelerationNow = boostHeld ? boostAcceleration : acceleration;
         float conditionSpeedLimit = maxSpeed * Mathf.Lerp(0.35f, 1f, condition / 100f);
         if (fuel > 0f && condition > 0f &&
@@ -155,7 +155,7 @@ public class GtaKeralaVehicle : MonoBehaviour
         float yaw = driveInput.x * steeringStrength * steeringScale * directionSign * Time.fixedDeltaTime;
         body.MoveRotation(body.rotation * Quaternion.Euler(0f, yaw, 0f));
 
-        Vector3 lateralVelocity = Vector3.Project(body.velocity, transform.right);
+        Vector3 lateralVelocity = Vector3.Project(body.linearVelocity, transform.right);
         body.AddForce(-lateralVelocity * lateralGrip, ForceMode.Acceleration);
 
         if (Mathf.Abs(driveInput.y) < 0.05f || fuel <= 0f || condition <= 0f)
@@ -205,7 +205,7 @@ public class GtaKeralaVehicle : MonoBehaviour
 
         if (driver && collision.collider.GetComponentInParent<GtaKeralaTrafficAgent>())
         {
-            GtaKeralaWantedSystem wanted = FindObjectOfType<GtaKeralaWantedSystem>();
+            GtaKeralaWantedSystem wanted = FindFirstObjectByType<GtaKeralaWantedSystem>();
             if (wanted) wanted.ReportIncident("Vehicle collision");
         }
     }
