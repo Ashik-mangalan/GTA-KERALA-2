@@ -5,7 +5,7 @@ _Last updated: 2026-12-03. Everything below is based on reading the source. **No
 ## Repository layout
 | Path | What it is |
 |---|---|
-| `unity/` | Unity 6 / URP prototype (imported unchanged from `GTA-KERALA`): 34 C# files, ~4,900 lines, `Packages/manifest.json` |
+| `unity/` | Unity 6 / URP prototype (imported unchanged from `GTA-KERALA`): 31 C# files, ~4,900 lines, `Packages/manifest.json` |
 | root (`index.html`, `*.js`, `style.css`, `icons/`) | Earlier **web prototype** (three.js). Still builds to an APK through GitHub Actions |
 | `.github/workflows/build-apk.yml` | Builds the web prototype into `GTA-Kerala.apk` (verified: build succeeded, APK published to the `apk-latest` release) |
 | `.github/workflows/unity-syntax-check.yml` | Syntax-only parse of every Unity C# file (does not compile against Unity) |
@@ -52,7 +52,7 @@ Classification: **Partial** = source exists, never run; **Missing** = no code.
 
 ## Verification levels (use these words, nothing stronger)
 Implemented → Integrated → Compiled → Tested → Playtested → Build verified.
-Current Unity state: **Implemented** (source written). Syntax-parse result is reported by the `Unity C# syntax check` workflow. Nothing is Compiled, Tested, Playtested or Build verified.
+Current Unity state: **Implemented** (source written). Syntax check (CI, 2026-12-03): all 31 C# files parse with 0 syntax errors — this says nothing about type or Unity API errors. Nothing is Compiled, Tested, Playtested or Build verified.
 
 ## Biggest bottlenecks
 1. **No way to compile or run Unity from this setup.** Every change to the Unity code is unverified until someone opens it in Unity 6 (or CI with a Unity licence is set up).
