@@ -1,0 +1,17 @@
+name: Unity C# syntax check
+
+on:
+  push:
+    paths: ['unity/**', 'tools/SyntaxCheck/**', '.github/workflows/unity-syntax-check.yml']
+  workflow_dispatch:
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Parse all Unity C# files (syntax only)
+        run: dotnet run --project tools/SyntaxCheck -c Release -- unity/Assets

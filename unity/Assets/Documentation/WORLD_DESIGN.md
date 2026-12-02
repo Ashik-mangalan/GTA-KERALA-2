@@ -1,0 +1,15 @@
+# Malavara World Design
+A fictional Kerala-inspired state, set in 2026. All city names, roads, landmarks and districts are original fictional creations.
+
+## Regions
+- Veyrapuram — first metropolitan development area
+- Thirumala Coast — beaches, fishing settlements and port
+- Nalloor — villages, paddy fields and backwaters
+- Karthan Industrial Belt — factories and logistics
+- Meghavan Hills — mountain roads and plantations
+- Aranyam — forests, rivers and remote settlements
+
+## Veyrapuram districts
+Downtown, Old Town, Harbour, Residential, Industrial Suburb. The current greybox uses district-specific building-height and facade palettes, Old Town shop awnings, Harbour warehouse forms, Downtown office roof features and tropical street trees in residential/market blocks. Its first-pass street network includes raised kerbs, continuous sidewalks, road-edge lines, zebra crossings, central-junction signal assemblies, stop lines, directional road signs and two named bus shelters (Veyra Central and Old Town Link). Initial landmarks include a civic plaza clock tower, Old Town market gateway, Harbour beacon tower and Residential Green Park. Dedicated service plots add a Community Clinic, a three-unit Malavara Market storefront, Veyra Fuels forecourt with three pump props, and Veyra Auto Works with three service bays. Each has a proximity interaction zone. The market supports snack purchases, the fuel station refuels vehicles, and the workshop repairs vehicle condition; the clinic currently provides service information.
+
+Ambient street life currently includes a resident interaction NPC and four additional waypoint pedestrians placed around Old Town, Downtown, Harbour and Residential blocks. The walkers use looping routes and basic forward obstacle probes, with left/right sidestep steering or a stop when blocked; full crowd navigation and pedestrian traffic rules remain future work. Road traffic includes a sedan, Veyrapuram taxi, delivery van, auto-rickshaw, city bus and motorcycle on directional lane-offset waypoint loops with individual speed profiles. Nine central junctions have timed horizontal/vertical signal controllers with green, amber and all-red phases; traffic agents check the nearest approach and brake for non-green phases. Traffic uses distance-based obstacle speed reduction and brakes to a stop when blocked; corner-aware speed reduction smooths waypoint turns. Full lane-changing, junction reservation and pedestrian-crossing priority remain future work. The Community Clinic, Malavara Market, Veyra Fuels and Veyra Auto Works have proximity interactions. The market sells snacks for in-game cash with saved inventory; vehicles consume fuel and can refuel at Veyra Fuels; hard collisions reduce vehicle condition and the workshop restores it. Fuel and condition are included in version-4 save data when the player saves while driving. The clinic currently provides service information only. Cultural direction: Malayalam ambience, tea shops, bakeries, auto-rickshaws, fictional bus operators, monsoon weather, football grounds, festivals, fishing harbours and agricultural markets.
