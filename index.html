@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>GTA Kerala · Kayalpuram</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- ============ HUD ============ -->
+<div id="hud" class="hidden">
+  <div id="topLeft">
+    <div id="minimapWrap"><canvas id="minimap" width="300" height="300"></canvas></div>
+    <div id="stars"></div>
+    <div id="bars">
+      <div class="bar hp"><i id="hpFill"></i><span id="hpText">100</span></div>
+      <div class="bar st"><i id="stFill"></i></div>
+    </div>
+  </div>
+  <div id="topRight">
+    <div id="cash">$0</div>
+    <div id="lvl">LV 1 <span class="xpbar"><i id="xpFill"></i></span></div>
+    <div id="clock">08:00 ☀</div>
+    <div id="place"></div>
+  </div>
+  <div id="objective" class="hidden">
+    <div id="objTitle"></div><div id="objText"></div>
+    <div id="objMeta"><span id="objDist"></span><span id="objTimer"></span></div>
+  </div>
+  <div id="toasts"></div>
+  <div id="speedo" class="hidden"><div id="speedVal">0</div><small>km/h</small><div class="vbar"><i id="vehHp"></i></div><div id="vehName"></div></div>
+  <div id="prompt" class="hidden"></div>
+  <div id="bust" class="hidden"><i id="bustFill"></i><span>BEING ARRESTED</span></div>
+  <div id="arrow" class="hidden">▲</div>
+</div>
+
+<!-- ============ Touch controls ============ -->
+<div id="touch" class="hidden">
+  <div id="joy"><div id="joyKnob"></div></div>
+  <div id="btnPause" class="tbtn small">❚❚</div>
+  <div id="btnCam" class="tbtn small">⟳</div>
+  <div id="btnSprint" class="tbtn mid">RUN</div>
+  <div id="btnHorn" class="tbtn mid">HORN</div>
+  <div id="btnAct" class="tbtn big">E</div>
+  <div id="btnJump" class="tbtn big2">JUMP</div>
+</div>
+
+<!-- ============ Overlays ============ -->
+<div id="banner" class="hidden"><h1 id="bnTitle"></h1><p id="bnSub"></p></div>
+<div id="flash"></div>
+
+<div id="bigmap" class="overlay hidden"><canvas id="bigmapCanvas" width="640" height="640"></canvas><div class="legend">Tap anywhere or press M to close<br><span style="color:#ffd24a">●</span> hub &nbsp;<span style="color:#5f8dff">●</span> police &nbsp;<span style="color:#ff5577">●</span> hospital &nbsp;<span style="color:#44ff88">●</span> shop &nbsp;<span style="color:#fff">▲</span> you</div></div>
+
+<div id="menu" class="overlay hidden"><div class="panel" id="menuPanel"></div></div>
+
+<div id="title" class="overlay">
+  <div class="panel title">
+    <div class="logo">GTA <b>KERALA</b></div>
+    <div class="tag">Open-world city · Kayalpuram</div>
+    <div id="loadMsg">Loading engine…</div>
+    <div id="titleBtns" class="hidden">
+      <button id="btnNew">New Game</button>
+      <button id="btnContinue" class="alt">Continue</button>
+      <button id="btnHow" class="alt">How to play</button>
+    </div>
+    <div class="fine">Original game — fictional city, fictional police, arcade non-graphic action.</div>
+  </div>
+</div>
+
+<script>
+// Pick a working source for three.js (local vendor copy first, then CDNs), register the import map, then start the game.
+(async function () {
+  const V = '0.160.0';
+  const cands = [
+    './vendor/three.module.js',
+    'https://cdn.jsdelivr.net/npm/three@' + V + '/build/three.module.js',
+    'https://unpkg.com/three@' + V + '/build/three.module.js',
+    'https://cdnjs.cloudflare.com/ajax/libs/three.js/r' + V.split('.')[1] + '/three.module.min.js'
+  ];
+  let url = null;
+  for (const c of cands) {
+    try { const r = await fetch(c, { method: 'GET', cache: 'force-cache' }); if (r.ok) { url = c; break; } } catch (e) { /* try next */ }
+  }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+  const msg = document.getElementById('loadMsg');
+  if (!url) { msg.textContent = 'Could not load three.js. Check your internet connection and reload.'; msg.style.color = '#ff7788'; return; }
+  const m = document.createElement('script'); m.type = 'importmap'; m.textContent = JSON.stringify({ imports: { three: url } });
+  document.head.appendChild(m);
+  try { await import('./main.js'); } catch (e) { msg.textContent = 'Error: ' + e.message; msg.style.color = '#ff7788'; console.error(e); }
+})();
+</script>
+</body>
+</html>
