@@ -23,3 +23,9 @@
 - `CLAUDE.md`: strict C# rules (Unity 6 URP, legacy Input Manager + touch hooks, no per-frame allocations/lookups, Editor-only code guarded, events/interfaces, honest verification levels).
 - `Assets/Scripts/Prototype/`: `ThirdPersonController`, `ThirdPersonCamera` (SphereCast collision, `SetTarget`), `ArcadeVehicleController` (4 WheelColliders, speed-sensitive steering, anti-roll, handbrake drift), `VehicleInteraction` (overlap scan, `OnNearVehicleChanged`, enter/exit with left→right→roof safe-exit checks), `IDriveable`, `IDamageable`, `DriveableRegistry`.
 - `Assets/Editor/PrototypeSandboxBuilder.cs`: *Tools ▸ Prototype ▸ Build Greybox Sandbox* (200×200 m ground, obstacles, 15° ramp, player, camera, drivable box-car prefab) and *Add Test Car To Scene*.
+
+## Unity: real 3D models (Integrated; NOT compiled/playtested in Unity)
+- Added CC0 Kenney assets: Car Kit (20+ vehicles, FBX) and Animated Characters 2 (model, idle/run/jump, skins) under `unity/Assets/Models/Kenney/`.
+- `PrototypeSandboxBuilder` now uses `raceFuture.fbx` for the test car and `characterMedium.fbx` (cyborg skin) for the player when present, converts materials to URP Lit, builds a Generic-rig Animator Controller (Idle/Run/Jump). Falls back to the greybox shapes if a model is missing.
+- New `CharacterAnimatorDriver` feeds Speed/Grounded/Jump from `ThirdPersonController` events.
+- Known limits: car wheels do not spin/steer visually (wheels are part of the mesh); model facing direction unverified; no city buildings yet (Kenney Modular Buildings are small kit pieces, not whole buildings).
