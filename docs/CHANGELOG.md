@@ -18,3 +18,8 @@
 - UI recoloured cyan/violet. Android theme: display-cutout "shortEdges" + black window background (fix for white strip beside notch, untested).
 - App id kept (`io.github.ashikmangalan.gtakerala`) so the new APK updates the old install only if signed with the same key; otherwise uninstall first. APK file renamed `Neon-Nexus.apk`.
 - Test note: `sim.mjs` police-spawn check is flaky (also on the old baseline: player is busted before the check); `police_test.mjs` chase behaviour passes.
+
+## Unity: first playable vertical slice (Integrated; NOT compiled/playtested in Unity)
+- `CLAUDE.md`: strict C# rules (Unity 6 URP, legacy Input Manager + touch hooks, no per-frame allocations/lookups, Editor-only code guarded, events/interfaces, honest verification levels).
+- `Assets/Scripts/Prototype/`: `ThirdPersonController`, `ThirdPersonCamera` (SphereCast collision, `SetTarget`), `ArcadeVehicleController` (4 WheelColliders, speed-sensitive steering, anti-roll, handbrake drift), `VehicleInteraction` (overlap scan, `OnNearVehicleChanged`, enter/exit with left→right→roof safe-exit checks), `IDriveable`, `IDamageable`, `DriveableRegistry`.
+- `Assets/Editor/PrototypeSandboxBuilder.cs`: *Tools ▸ Prototype ▸ Build Greybox Sandbox* (200×200 m ground, obstacles, 15° ramp, player, camera, drivable box-car prefab) and *Add Test Car To Scene*.
