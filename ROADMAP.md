@@ -1,8 +1,8 @@
-# GTA Kerala — Development Roadmap
+# Neon Nexus — Development Roadmap
 
 Honest status. "Done" means implemented and exercised by headless logic tests; **none of it has been visually tested with real WebGL yet** (first thing to do after deploying: play it on a phone and report FPS/visual bugs).
 
-## Done (version 0.1 — one city, "Kayalpuram")
+## Done (version 0.1 — one city, "Nexus City")
 - 8×8-block city, canal + 9 bridges, ~190 buildings, 5 landmarks, parks, trees, signals, crosswalks
 - Day/night, 5 weather types, rain, lightning
 - On-foot controller (walk/run/jump/stamina), third-person camera with collision, outfit customisation

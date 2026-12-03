@@ -1,4 +1,4 @@
-// ---------- GTA Kerala: entry point, game loop, interaction ----------
+// ---------- NEON NEXUS: entry point, game loop, interaction ----------
 import * as THREE from 'three';
 import { N, ROAD, PITCH, line, DIRS, leftOf, lerp, rand, pick, randi, dist2, IS_MOBILE, DEFAULT_SETTINGS } from './config.js';
 import { buildWorld, groundY } from './world.js';
@@ -48,7 +48,7 @@ function boot() {
   populateParked();
   G.world.ready = true;
   updateCamera(G, 0.016, true);
-  G.env.hour = 9.0;
+  G.env.hour = 19.2;
 
   // title screen
   $('loadMsg').classList.add('hidden'); $('titleBtns').classList.remove('hidden');
@@ -72,7 +72,7 @@ function startGame(cont) {
   G.running = true; G.last = performance.now();
   if (cont && hasSave()) { if (loadGame(G)) G.ui.toast('Welcome back!', 'good'); }
   else {
-    G.ui.toast('Welcome to Kayalpuram! Walk into the gold pillar at Chaya Kada to start.', 'info');
+    G.ui.toast('Welcome to Nexus City! Walk into the gold pillar at Nova Café to start.', 'info');
     G.ui.toast(IS_MOBILE ? 'Joystick to move · drag to look · E to enter cars' : 'WASD move · Shift run · E interact · mouse drag to look', 'info');
   }
   updateCamera(G, 0.016, true);

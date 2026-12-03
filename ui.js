@@ -147,7 +147,7 @@ export function createUI(G) {
       ${stat('Story', Math.min(M.storyIdx, G.storyCount) + ' / ' + G.storyCount + ' missions')}
       ${stat('Jobs & missions done', S.missions)}
       ${stat('Landmarks discovered', Object.keys(M.discovered).length + ' / ' + G.world.landmarks.length)}
-      ${stat('Kerala Coins', M.tokenCount + ' / ' + G.world.tokens.length)}
+      ${stat('Nexus Chips', M.tokenCount + ' / ' + G.world.tokens.length)}
       ${stat('Times wasted / busted', S.deaths + ' / ' + S.busts)}
       ${stat('Play time', Math.floor(G.clock / 60) + ' min')}
       ${btn('back', 'Back', 'alt')}`);
@@ -180,14 +180,14 @@ export function createUI(G) {
       <p><b>Driving:</b> <kbd>W</kbd><kbd>S</kbd> gas / reverse · <kbd>A</kbd><kbd>D</kbd> steer · <kbd>Space</kbd> brake / handbrake · <kbd>H</kbd> horn · <kbd>E</kbd> exit · <kbd>C</kbd> camera distance</p>
       <p><b>Other:</b> <kbd>M</kbd> big map · <kbd>Esc</kbd> pause</p>
       <p><b>Phone:</b> left joystick = move / steer & throttle · drag anywhere else to look · E = interact/enter · JUMP / BRAKE · RUN toggles sprint · tap the minimap for the big map.</p>
-      <p><b>Goals:</b> Start the story at <b>Chaya Kada</b> (gold pillar). Earn cash from deliveries (Spice Market) and races (Onam Garage). Find coins and landmarks. Cause trouble and the police chase you — break line of sight and hide to lose them. Traffic drives on the left and obeys the lights.</p>
-      <p><b>Shops:</b> Lotus Hospital heals · Chaya Kada sells chai · Kasavu Boutique changes outfit · Onam Garage repairs (drive in and stop).</p></div>
+      <p><b>Goals:</b> Start the story at <b>Nova Café</b> (gold pillar). Earn cash from deliveries (Cargo Hub) and races (Turbo Garage). Find coins and landmarks. Cause trouble and the police chase you — break line of sight and hide to lose them. Traffic drives on the left and obeys the lights.</p>
+      <p><b>Shops:</b> Vita Medical heals · Nova Café sells energy drinks · Style Lab changes outfit · Turbo Garage repairs (drive in and stop).</p></div>
       ${btn(from === 'title' ? 'title' : 'back', 'Back', 'alt')}`);
   };
   ui.openOutfit = () => {
     const o = G.player.outfit; G._outfitBackup = { ...o };
     const sw = (key, cols) => `<div class="row"><span>${key[0].toUpperCase() + key.slice(1)}</span><div class="swatches">${cols.map((c) => `<div class="sw ${o[key] === c ? 'sel' : ''}" data-act="col" data-k="${key}" data-c="${c}" style="background:${hex(c)}"></div>`).join('')}</div></div>`;
-    open('outfit', `<h2>KASAVU BOUTIQUE</h2>${sw('shirt', OUTFIT_COLORS.shirt)}${sw('pants', OUTFIT_COLORS.pants)}${sw('skin', OUTFIT_COLORS.skin)}${sw('hair', OUTFIT_COLORS.hair)}
+    open('outfit', `<h2>STYLE LAB</h2>${sw('shirt', OUTFIT_COLORS.shirt)}${sw('pants', OUTFIT_COLORS.pants)}${sw('skin', OUTFIT_COLORS.skin)}${sw('hair', OUTFIT_COLORS.hair)}
       ${btn('outfitOk', 'Confirm look ($40)')}${btn('outfitCancel', 'Cancel', 'alt')}`);
   };
   ui.openMissions = (hub) => {

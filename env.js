@@ -3,14 +3,14 @@ import * as THREE from 'three';
 import { clamp, lerp, hexToRgb, IS_MOBILE, rand } from './config.js';
 
 const KEYS = [
-  [0, 0x02030a, 0x0a1226, 0.2, 0.0, 0x6677aa, 1],
-  [5, 0x04060f, 0x101a33, 0.2, 0.0, 0x6677aa, 1],
-  [6.3, 0x34457a, 0xff9a6b, 0.42, 0.55, 0xffb070, 0.35],
-  [8, 0x3a86e0, 0xc4e4ff, 0.72, 1.0, 0xfff1d6, 0],
-  [16.5, 0x3a86e0, 0xc4e4ff, 0.72, 1.0, 0xfff1d6, 0],
-  [18.2, 0x2a2f6a, 0xff7a4d, 0.42, 0.55, 0xffa060, 0.35],
-  [19.8, 0x05070f, 0x141c38, 0.22, 0.0, 0x6677aa, 1],
-  [24, 0x02030a, 0x0a1226, 0.2, 0.0, 0x6677aa, 1],
+  [0, 0x050520, 0x2a1060, 0.34, 0.0, 0x8a7cff, 1],
+  [5, 0x060628, 0x2c1468, 0.34, 0.0, 0x8a7cff, 1],
+  [6.3, 0x2a3a9a, 0xff6fb0, 0.5, 0.55, 0xffb0c8, 0.35],
+  [8, 0x1d6fe0, 0x8fe8ff, 0.74, 1.0, 0xf2fbff, 0],
+  [16.5, 0x1d6fe0, 0x8fe8ff, 0.74, 1.0, 0xf2fbff, 0],
+  [18.2, 0x3a2a9a, 0xff5a9a, 0.5, 0.55, 0xffa0c0, 0.35],
+  [19.8, 0x070730, 0x32147a, 0.36, 0.0, 0x8a7cff, 1],
+  [24, 0x050520, 0x2a1060, 0.34, 0.0, 0x8a7cff, 1],
 ].map((k) => ({ h: k[0], top: hexToRgb(k[1]), hor: hexToRgb(k[2]), hemi: k[3], sun: k[4], sunCol: hexToRgb(k[5]), night: k[6] }));
 
 const mix3 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
@@ -37,8 +37,8 @@ export function createEnv(G) {
     night: 0, wet: 0, flash: 0, weatherTimer: 60, sunDir: [0, 1, 0],
   };
 
-  scene.fog = new THREE.Fog(0xbfe3ff, 40, 400);
-  scene.background = new THREE.Color(0xbfe3ff);
+  scene.fog = new THREE.Fog(0x8fe8ff, 40, 400);
+  scene.background = new THREE.Color(0x8fe8ff);
 
   // sky dome
   const skyMat = new THREE.ShaderMaterial({
@@ -51,7 +51,7 @@ export function createEnv(G) {
   sky.renderOrder = -10; sky.frustumCulled = false; scene.add(sky);
 
   const sunDisc = new THREE.Mesh(new THREE.SphereGeometry(18, 12, 8), new THREE.MeshBasicMaterial({ color: 0xfff2c0, fog: false }));
-  const moonDisc = new THREE.Mesh(new THREE.SphereGeometry(11, 12, 8), new THREE.MeshBasicMaterial({ color: 0xdfe8ff, fog: false }));
+  const moonDisc = new THREE.Mesh(new THREE.SphereGeometry(11, 12, 8), new THREE.MeshBasicMaterial({ color: 0xc9b8ff, fog: false }));
   sunDisc.frustumCulled = moonDisc.frustumCulled = false; scene.add(sunDisc); scene.add(moonDisc);
 
   // stars
@@ -128,10 +128,10 @@ export function createEnv(G) {
     sun.position.set(P.x + L[0] * 150, Math.max(20, L[1] * 150), P.z + L[2] * 150);
     sun.target.position.set(P.x, 0, P.z);
     sun.color.setRGB(s.sunCol[0], s.sunCol[1], s.sunCol[2]);
-    sun.intensity = isDay ? Math.max(0.15, s.sun * (1 - 0.78 * c.oc)) : 0.32;
+    sun.intensity = isDay ? Math.max(0.15, s.sun * (1 - 0.78 * c.oc)) : 0.42;
     hemi.intensity = s.hemi * (1 - 0.2 * c.oc) + env.flash * 1.2;
     col.setRGB(top[0] * 0.8 + 0.2, top[1] * 0.8 + 0.2, top[2] * 0.8 + 0.25); hemi.color.copy(col);
-    hemi.groundColor.setRGB(0.22 + 0.1 * (1 - s.night), 0.3 + 0.1 * (1 - s.night), 0.2);
+    hemi.groundColor.setRGB(0.16 + 0.1 * (1 - s.night), 0.2 + 0.1 * (1 - s.night), 0.34);
 
     const cam = G.camera.position;
     sky.position.copy(cam); stars.position.copy(cam);

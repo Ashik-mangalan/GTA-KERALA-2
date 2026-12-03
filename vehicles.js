@@ -6,19 +6,21 @@ import { input, consume } from './input.js';
 import { hurtPlayer } from './player.js';
 
 export const TYPES = {
-  hatch: { name: 'Hatchback', len: 4.0, w: 1.72, max: 34, acc: 10, brake: 24, steer: 0.62, wb: 2.5, mass: 1, circles: [-1.1, 1.1], r: 1.0 },
-  sedan: { name: 'Sedan GT', len: 4.5, w: 1.8, max: 46, acc: 14, brake: 28, steer: 0.55, wb: 2.8, mass: 1.1, circles: [-1.3, 1.3], r: 1.05 },
-  taxi: { name: 'Taxi', len: 4.4, w: 1.78, max: 36, acc: 10.5, brake: 24, steer: 0.58, wb: 2.7, mass: 1.05, circles: [-1.25, 1.25], r: 1.05 },
-  auto: { name: 'Auto-rickshaw', len: 2.7, w: 1.35, max: 19, acc: 7, brake: 16, steer: 0.85, wb: 1.8, mass: 0.55, circles: [-0.5, 0.5], r: 0.8, seated: true },
-  bike: { name: 'Motorbike', len: 2.0, w: 0.7, max: 42, acc: 15, brake: 20, steer: 0.75, wb: 1.3, mass: 0.3, circles: [-0.45, 0.45], r: 0.45, bike: true, seated: true },
-  bus: { name: 'City Bus', len: 10.5, w: 2.6, max: 25, acc: 5.2, brake: 16, steer: 0.4, wb: 6, mass: 4, circles: [-3.6, 0, 3.6], r: 1.4, heavy: true },
-  truck: { name: 'Cargo Truck', len: 7.8, w: 2.4, max: 29, acc: 6.2, brake: 18, steer: 0.44, wb: 4.8, mass: 3, circles: [-2.6, 0, 2.6], r: 1.3, heavy: true },
-  police: { name: 'Police Cruiser', len: 4.5, w: 1.85, max: 48, acc: 15, brake: 28, steer: 0.58, wb: 2.8, mass: 1.1, circles: [-1.3, 1.3], r: 1.05 },
+  hatch: { name: 'Volt Hatch', len: 4.0, w: 1.72, max: 34, acc: 10, brake: 24, steer: 0.62, wb: 2.5, mass: 1, circles: [-1.1, 1.1], r: 1.0 },
+  sedan: { name: 'Apex GT', len: 4.5, w: 1.8, max: 46, acc: 14, brake: 28, steer: 0.55, wb: 2.8, mass: 1.1, circles: [-1.3, 1.3], r: 1.05 },
+  taxi: { name: 'Sky Cab', len: 4.4, w: 1.78, max: 36, acc: 10.5, brake: 24, steer: 0.58, wb: 2.7, mass: 1.05, circles: [-1.25, 1.25], r: 1.05 },
+  auto: { name: 'Trike Pod', len: 2.7, w: 1.35, max: 19, acc: 7, brake: 16, steer: 0.85, wb: 1.8, mass: 0.55, circles: [-0.5, 0.5], r: 0.8, seated: true },
+  bike: { name: 'Neon Bike', len: 2.0, w: 0.7, max: 42, acc: 15, brake: 20, steer: 0.75, wb: 1.3, mass: 0.3, circles: [-0.45, 0.45], r: 0.45, bike: true, seated: true },
+  bus: { name: 'Maglev Bus', len: 10.5, w: 2.6, max: 25, acc: 5.2, brake: 16, steer: 0.4, wb: 6, mass: 4, circles: [-3.6, 0, 3.6], r: 1.4, heavy: true },
+  truck: { name: 'Cargo Hauler', len: 7.8, w: 2.4, max: 29, acc: 6.2, brake: 18, steer: 0.44, wb: 4.8, mass: 3, circles: [-2.6, 0, 2.6], r: 1.3, heavy: true },
+  police: { name: 'Interceptor', len: 4.5, w: 1.85, max: 48, acc: 15, brake: 28, steer: 0.58, wb: 2.8, mass: 1.1, circles: [-1.3, 1.3], r: 1.05 },
 };
-export const CAR_COLORS = [0xc62828, 0x1565c0, 0xeeeeee, 0x2e7d32, 0xf9a825, 0x6a1b9a, 0x37474f, 0xff7043, 0x00838f];
+export const CAR_COLORS = [0xff2d75, 0x19c3ff, 0xeef4ff, 0x7c4dff, 0xffd400, 0x22e6a0, 0x2b3350, 0xff7a1a, 0x00bfa5, 0xb0b8d0];
 
 const headMat = new THREE.MeshBasicMaterial({ color: 0x8a8a7a });
-const glassMat = new THREE.MeshLambertMaterial({ color: 0x1b2a38 });
+const glassMat = new THREE.MeshPhongMaterial({ color: 0x0c1a33, specular: 0x77bbff, shininess: 110, emissive: 0x06102a });
+const hubMat = new THREE.MeshBasicMaterial({ color: 0x35e6ff });
+const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); const g = x.createRadialGradient(32, 32, 2, 32, 32, 31); g.addColorStop(0, 'rgba(255,255,255,0.95)'); g.addColorStop(0.6, 'rgba(255,255,255,0.35)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
 const bgeo = new Map();
 const gbox = (w, h, d) => { const k = w + ',' + h + ',' + d; let g = bgeo.get(k); if (!g) { g = new THREE.BoxGeometry(w, h, d); bgeo.set(k, g); } return g; };
 const wheelGeos = new Map();
@@ -30,14 +32,14 @@ function wheelGeo(r, wd) {
 
 function buildVehicle(key, color) {
   const d = TYPES[key], g = new THREE.Group(), parts = { wheels: [], tailMat: null, bodyMat: null, hood: null, bar: null };
-  const bodyMat = new THREE.MeshLambertMaterial({ color });
+  const bodyMat = new THREE.MeshPhongMaterial({ color, specular: 0x556677, shininess: 75 });
   const tailMat = new THREE.MeshBasicMaterial({ color: 0x661111 });
   parts.bodyMat = bodyMat; parts.tailMat = tailMat; parts.baseColor = color;
   const add = (w, h, dd, mat, x, y, z, parent = g) => { const m = new THREE.Mesh(gbox(w, h, dd), mat); m.position.set(x, y, z); m.castShadow = true; parent.add(m); return m; };
   const wheel = (x, z, r, wd, front) => {
     const pivot = new THREE.Group(); pivot.position.set(x, r, z); g.add(pivot);
     const spin = new THREE.Mesh(wheelGeo(r, wd), lam(0x111111)); spin.castShadow = true; pivot.add(spin);
-    const hub = new THREE.Mesh(gbox(wd + 0.02, r * 0.9, r * 0.25), lam(0x999999)); spin.add(hub);
+    const hub = new THREE.Mesh(gbox(wd + 0.02, r * 0.9, r * 0.25), hubMat); spin.add(hub);
     parts.wheels.push({ pivot, spin, front, r }); return pivot;
   };
   const { len, w } = d;
@@ -90,6 +92,15 @@ function buildVehicle(key, color) {
     const wx = w / 2 - 0.05; wheel(wx, len * 0.33, 0.45, 0.3, true); wheel(-wx, len * 0.33, 0.45, 0.3, true);
     for (const z of [-len * 0.22, -len * 0.4]) { wheel(wx, z, 0.45, 0.3, false); wheel(-wx, z, 0.45, 0.3, false); }
   }
+  // futuristic extras: neon side strips + underglow
+  const gc = key === 'police' ? 0x2a6bff : key === 'taxi' ? 0xffc400 : (color % 2 ? 0xff3fd0 : 0x35e6ff);
+  if (!d.bike) {
+    const strip = new THREE.MeshBasicMaterial({ color: gc });
+    const sy = key === 'bus' ? 0.95 : key === 'truck' ? 0.78 : key === 'auto' ? 0.55 : 0.66;
+    for (const s of [-1, 1]) add(0.04, 0.05, len * (key === 'auto' ? 0.55 : 0.8), strip, s * (w / 2 + 0.005), sy, key === 'truck' ? len * 0.05 : 0);
+    const gl = new THREE.Mesh(new THREE.PlaneGeometry(w * 1.7, len * 1.25), new THREE.MeshBasicMaterial({ map: glowTex, color: gc, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false }));
+    gl.rotation.x = -Math.PI / 2; gl.position.y = 0.07; g.add(gl);
+  }
   g.rotation.order = 'YXZ';
   return { mesh: g, parts };
 }
@@ -129,7 +140,7 @@ export function initVehicles(G) { G.vehicles = []; G.nearVehicle = null; initFx(
 
 export function spawnVehicle(G, key, x, z, yaw, kind = 'parked', color) {
   const d = TYPES[key];
-  if (color === undefined) color = key === 'taxi' ? 0xf5c518 : key === 'police' ? 0xf4f6fa : key === 'bus' ? 0xc62828 : key === 'truck' ? 0x1565c0 : key === 'auto' ? 0x2e7d32 : CAR_COLORS[(Math.random() * CAR_COLORS.length) | 0];
+  if (color === undefined) color = key === 'taxi' ? 0xf5c518 : key === 'police' ? 0xf4f6fa : key === 'bus' ? 0x7c4dff : key === 'truck' ? 0x1e66d0 : key === 'auto' ? 0x22e6a0 : CAR_COLORS[(Math.random() * CAR_COLORS.length) | 0];
   const { mesh, parts } = buildVehicle(key, color);
   const v = {
     id: vid++, type: key, d, kind, x, y: 0, z, yaw, speed: 0, ex: 0, ez: 0, steerAngle: 0, health: 100, mesh, parts,
@@ -267,7 +278,7 @@ export function exitVehicle(G) {
 export function updateVehicles(G, dt) {
   const p = G.player, near2 = 190 * 190;
   const night = G.env.night, lights = night > 0.35 || G.env.wet > 0.4 || G.env.cur.fog > 2;
-  headMat.color.setRGB(lights ? 1 : 0.5, lights ? 0.95 : 0.5, lights ? 0.7 : 0.45);
+  headMat.color.setRGB(lights ? 0.8 : 0.5, lights ? 1 : 0.55, lights ? 1 : 0.6);
 
   for (const v of G.vehicles) {
     const dx = v.x - p.x, dz = v.z - p.z, d2 = dx * dx + dz * dz, isPlayer = v.driver === 'player';

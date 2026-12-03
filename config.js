@@ -38,7 +38,7 @@ export const IS_MOBILE =
 
 export function hexToRgb(h) { return [((h >> 16) & 255) / 255, ((h >> 8) & 255) / 255, (h & 255) / 255]; }
 
-// Road graph helpers. Direction = [dx,dz]. Left-hand traffic (Kerala).
+// Road graph helpers. Direction = [dx,dz]. Left-hand traffic.
 export const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 export const leftOf = (d) => [d[1], -d[0]];
 export function lanePoint(i, j, d, off = ROAD / 4) {

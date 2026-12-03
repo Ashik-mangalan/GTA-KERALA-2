@@ -1,7 +1,7 @@
 # Build Guide
 
 ## A. Web prototype → APK (works today, phone-only)
-Push to `main` → GitHub Actions builds `GTA-Kerala.apk` (Capacitor) → download from **Releases → GTA KERALA APK (latest)**. Uninstall an older build first (each build uses a fresh debug key).
+Push to `main` → GitHub Actions builds `Neon-Nexus.apk` (Capacitor) → download from **Releases → Neon Nexus APK (latest)**. Uninstall an older build first (each build uses a fresh debug key).
 
 ## B. Unity project (`unity/`)
 Requires a computer with **Unity 6.0 LTS** + Android Build Support. Steps are in `unity/README.md`:

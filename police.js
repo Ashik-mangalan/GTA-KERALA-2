@@ -112,8 +112,8 @@ export function updatePolice(G, dt) {
   for (let k = P.timers.length - 1; k >= 0; k--) if (G.clock >= P.timers[k].at) { const t = P.timers[k]; P.timers.splice(k, 1); t.fn(); }
   if (p.health <= 0 && !G.respawning) {
     G.respawning = true; G.audio.fail();
-    G.ui.banner('WASTED', 'You were taken to Lotus Hospital', '#ff3355');
-    P.timers.push({ at: G.clock + 2.2, fn: () => { respawnPlayer(G, 'hospital', 150, 'WASTED', 'Treated at Lotus Hospital'); G.respawning = false; } });
+    G.ui.banner('WASTED', 'You were taken to Vita Medical', '#ff3355');
+    P.timers.push({ at: G.clock + 2.2, fn: () => { respawnPlayer(G, 'hospital', 150, 'WASTED', 'Treated at Vita Medical'); G.respawning = false; } });
   }
   // despawn units that were released
   for (let k = G.vehicles.length - 1; k >= 0; k--) {
@@ -164,7 +164,7 @@ export function updatePolice(G, dt) {
     let cop = false; for (const u of P.units) if (dist2(u.x, u.z, p.x, p.z) < 8 * 8) { cop = true; break; }
     if (cop) P.bustT += dt; else P.bustT = Math.max(0, P.bustT - dt * 1.5);
     if (P.bustT > 3.2 && !G.respawning) {
-      G.respawning = true; G.audio.fail(); G.ui.banner('BUSTED', 'Taken to Kayalpuram Police HQ', '#5f8dff');
+      G.respawning = true; G.audio.fail(); G.ui.banner('BUSTED', 'Taken to Nexus PD HQ', '#5f8dff');
       P.timers.push({ at: G.clock + 2.2, fn: () => { respawnPlayer(G, 'police', Math.round(Math.min(p.cash, Math.max(100, p.cash * 0.1))), 'BUSTED', 'Fined and released'); G.respawning = false; } });
     }
   } else P.bustT = Math.max(0, P.bustT - dt * 2);

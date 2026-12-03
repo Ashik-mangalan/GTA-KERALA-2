@@ -8,31 +8,31 @@ import { spawnVehicle } from './vehicles.js';
 // Step kinds:  goto {x,z,r,veh:'any'|'foot'|'must', text, onEnter}   wait_clear {text}   (more are easy to add)
 const STORY = [
   {
-    id: 's1', title: 'Welcome to Kayalpuram', desc: 'Get a fresh look at the boutique.', reward: { cash: 200, xp: 60 },
+    id: 's1', title: 'Welcome to Nexus City', desc: 'Get a fresh look at the Style Lab.', reward: { cash: 200, xp: 60 },
     steps: (G) => [
-      { kind: 'goto', place: 'boutique', r: 5, veh: 'foot', text: 'Walk to Kasavu Boutique (gold marker)', onDone: () => G.ui.toast('Tip: press E at the shop marker to change your outfit', 'info') },
-      { kind: 'custom', text: 'Change your outfit at the boutique', flag: 'outfit' },
+      { kind: 'goto', place: 'boutique', r: 5, veh: 'foot', text: 'Walk to Style Lab (gold marker)', onDone: () => G.ui.toast('Tip: press E at the shop marker to change your outfit', 'info') },
+      { kind: 'custom', text: 'Change your outfit at the Style Lab', flag: 'outfit' },
     ],
   },
   {
-    id: 's2', title: 'Wheels', desc: 'Find a ride and head to the Spice Market.', reward: { cash: 250, xp: 80 },
+    id: 's2', title: 'Wheels', desc: 'Find a ride and head to the Cargo Hub.', reward: { cash: 250, xp: 80 },
     steps: (G) => [
-      { kind: 'goto', place: 'spice', r: 7, veh: 'must', text: 'Drive to the Spice Market in any vehicle' },
+      { kind: 'goto', place: 'spice', r: 7, veh: 'must', text: 'Drive to the Cargo Hub in any vehicle' },
     ],
   },
   {
-    id: 's3', title: 'Package for the Padre', desc: 'Deliver spices to the Heritage Church before they spoil.', reward: { cash: 450, xp: 140 }, time: 170,
+    id: 's3', title: 'Package for the Prophet', desc: 'Deliver data cores to the Aurora Spire before the signal decays.', reward: { cash: 450, xp: 140 }, time: 170,
     steps: (G) => [
-      { kind: 'goto', place: 'spice', r: 6, veh: 'any', text: 'Pick up the spice crate at the Market', onDone: () => G.ui.toast('Crate collected — to the church!', 'good') },
-      { kind: 'goto', place: 'church', r: 8, veh: 'any', text: 'Deliver the crate to Heritage Church' },
+      { kind: 'goto', place: 'spice', r: 6, veh: 'any', text: 'Pick up the data crate at the Hub', onDone: () => G.ui.toast('Crate collected — to the Aurora Spire!', 'good') },
+      { kind: 'goto', place: 'church', r: 8, veh: 'any', text: 'Deliver the crate to Aurora Spire' },
     ],
   },
   {
-    id: 's4', title: 'Lighthouse Run', desc: 'Race through the checkpoints out to the lighthouse.', reward: { cash: 600, xp: 200 }, time: 150, vehicle: 'sedan',
+    id: 's4', title: 'Beacon Run', desc: 'Race through the checkpoints out to the Beacon Tower.', reward: { cash: 600, xp: 200 }, time: 150, vehicle: 'sedan',
     steps: (G) => [
-      { kind: 'goto', place: 'garage', r: 7, veh: 'any', text: 'Meet your contact at Onam Garage' },
-      { kind: 'goto', place: 'fishnet', r: 9, veh: 'must', text: 'Drive to the Chinese Fishing Nets' },
-      { kind: 'goto', place: 'lighthouse', r: 9, veh: 'must', text: 'Race on to the Lighthouse' },
+      { kind: 'goto', place: 'garage', r: 7, veh: 'any', text: 'Meet your contact at Turbo Garage' },
+      { kind: 'goto', place: 'fishnet', r: 9, veh: 'must', text: 'Drive to the Skyline Pier' },
+      { kind: 'goto', place: 'lighthouse', r: 9, veh: 'must', text: 'Race on to the Beacon Tower' },
     ],
   },
   {
@@ -40,7 +40,7 @@ const STORY = [
     steps: (G) => [
       { kind: 'goto', place: 'park', r: 8, veh: 'must', text: 'Drive to Central Park', onDone: () => { G.police.setStars(3, 'Mission'); G.ui.toast('Cops spotted you! Lose them!', 'bad'); } },
       { kind: 'wait_clear', text: 'Lose the police (break line of sight and stay hidden)' },
-      { kind: 'goto', place: 'chaya', r: 8, veh: 'any', text: 'Return to Chaya Kada for your reward' },
+      { kind: 'goto', place: 'chaya', r: 8, veh: 'any', text: 'Return to Nova Café for your reward' },
     ],
   },
 ];
@@ -62,7 +62,7 @@ export function initMissions(G) {
       const items = [];
       if (hubId === 'chaya') {
         if (M.storyIdx < STORY.length) { const s = STORY[M.storyIdx]; items.push({ type: 'story', title: `Story ${M.storyIdx + 1}/${STORY.length}: ${s.title}`, desc: s.desc, reward: s.reward, def: s }); }
-        else items.push({ type: 'info', title: 'Story complete!', desc: 'You are now a Kayalpuram legend. Try the jobs at the Spice Market and Onam Garage.', reward: null });
+        else items.push({ type: 'info', title: 'Story complete!', desc: 'You are now a Nexus City legend. Try the jobs at the Cargo Hub and Turbo Garage.', reward: null });
       }
       if (hubId === 'spice') for (let k = 0; k < 3; k++) items.push(M.makeDelivery(k));
       if (hubId === 'garage') { items.push(M.makeRace('sprint')); items.push(M.makeRace('circuit')); items.push(M.makeRace('bridge')); }
@@ -97,7 +97,7 @@ export function initMissions(G) {
       }
       let len = 0, px = garage.x, pz = garage.z; for (const [x, z] of pts) { len += Math.hypot(x - px, z - pz); px = x; pz = z; }
       const time = Math.round(len / (kind === 'bridge' ? 11 : 12) + 14), pay = Math.round(150 + len * 0.45);
-      const titles = { sprint: 'Downtown Sprint', circuit: 'Kayalpuram Circuit', bridge: 'Bridge Dash' };
+      const titles = { sprint: 'Downtown Sprint', circuit: 'Nexus Circuit', bridge: 'Bridge Dash' };
       return {
         type: 'race', title: titles[kind], desc: `${n} checkpoints · ${time}s · drive a vehicle`, reward: { cash: pay, xp: Math.round(50 + len / 14) },
         def: { id: 'r' + kind, title: titles[kind], time, reward: { cash: pay, xp: Math.round(50 + len / 14) }, vehicle: 'sedan', side: true, race: true,
@@ -184,7 +184,7 @@ export function initMissions(G) {
         if (t.taken) continue;
         if (dist2(t.x, t.z, p.x, p.z) < 2.6 * 2.6 && Math.abs(p.y + 1 - t.y) < 4) {
           t.taken = true; M.tokenCount++; const c = 25; p.cash += c; M.addXp(10); G.audio.pickup(); G.stats.tokens++;
-          G.ui.toast(`Kerala Coin ${M.tokenCount}/${G.world.tokens.length}  +$${c}`, 'good');
+          G.ui.toast(`Nexus Chip ${M.tokenCount}/${G.world.tokens.length}  +$${c}`, 'good');
           if (M.tokenCount === G.world.tokens.length) { p.cash += 1000; M.addXp(300); G.ui.banner('ALL COINS FOUND', '+$1000 bonus', '#ffd24a'); }
         }
       }

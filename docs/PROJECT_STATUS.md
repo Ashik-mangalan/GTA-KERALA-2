@@ -7,7 +7,7 @@ _Last updated: 2026-12-03. Everything below is based on reading the source. **No
 |---|---|
 | `unity/` | Unity 6 / URP prototype (imported unchanged from `GTA-KERALA`): 31 C# files, ~4,900 lines, `Packages/manifest.json` |
 | root (`index.html`, `*.js`, `style.css`, `icons/`) | Earlier **web prototype** (three.js). Still builds to an APK through GitHub Actions |
-| `.github/workflows/build-apk.yml` | Builds the web prototype into `GTA-Kerala.apk` (verified: build succeeded, APK published to the `apk-latest` release) |
+| `.github/workflows/build-apk.yml` | Builds the web prototype into `Neon-Nexus.apk` (verified: build succeeded, APK published to the `apk-latest` release) |
 | `.github/workflows/unity-syntax-check.yml` | Syntax-only parse of every Unity C# file (does not compile against Unity) |
 | `docs/` | This documentation |
 
