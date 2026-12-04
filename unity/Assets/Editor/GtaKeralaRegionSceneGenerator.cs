@@ -218,7 +218,7 @@ public static class GtaKeralaRegionSceneGenerator
         MakePart(vehicle.transform, "Traffic Body", PrimitiveType.Cube,
             new Vector3(0f,.68f,0f), new Vector3(1.85f,.62f,4.1f), paint, false, false);
         MakePart(vehicle.transform, "Traffic Cabin", PrimitiveType.Cube,
-            new Vector3(0f,1.2f,-.35f), new Vector3(1.5f,.55f,1.8f), road, false, false);
+            new Vector3(0f,1.2f,-.35f), new Vector3(1.5f,.55f,1.8f), MakeMaterial(new Color(.08f,.1f,.14f)), false, false);
         vehicle.AddComponent<GtaKeralaVehicle>();
         GtaKeralaTrafficAgent agent = vehicle.AddComponent<GtaKeralaTrafficAgent>();
         agent.ConfigureDrivingProfile(7.5f,4.5f,11f);
