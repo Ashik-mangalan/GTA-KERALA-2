@@ -24,6 +24,11 @@ public static class PrototypeSandboxBuilder
     [MenuItem("Tools/Prototype/Build Greybox Sandbox")]
     public static void BuildSandbox()
     {
+        if (EditorApplication.isPlayingOrWillChangePlaymode)
+        {
+            EditorUtility.DisplayDialog("Build Greybox Sandbox", "Stop Play mode first (press the Play button again), then run this menu item.", "OK");
+            return;
+        }
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
 
         EnsureFolders();
@@ -52,6 +57,11 @@ public static class PrototypeSandboxBuilder
     [MenuItem("Tools/Prototype/Add Test Car To Scene")]
     public static void AddTestCarMenu()
     {
+        if (EditorApplication.isPlayingOrWillChangePlaymode)
+        {
+            EditorUtility.DisplayDialog("Add Test Car", "Stop Play mode first, then run this menu item.", "OK");
+            return;
+        }
         Vector3 position = new Vector3(8f, 0.9f, 6f);
         SceneView view = SceneView.lastActiveSceneView;
         if (view) position = new Vector3(view.pivot.x, view.pivot.y + 1f, view.pivot.z);
