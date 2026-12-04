@@ -23,7 +23,7 @@ namespace Prototype
         [SerializeField, Min(0f)] private float mouseSensitivity = 3f;
         [Tooltip("Degrees per pixel of touch drag.")]
         [SerializeField, Min(0f)] private float touchSensitivity = 0.18f;
-        [SerializeField] private float minPitch = -20f;
+        [SerializeField] private float minPitch = -5f;
         [SerializeField] private float maxPitch = 70f;
         [SerializeField] private bool invertY;
         [Tooltip("Touches that start left of this fraction of the screen width are ignored (reserved for the move joystick).")]
@@ -115,7 +115,10 @@ namespace Prototype
                 ? allowed
                 : Mathf.MoveTowards(currentDistance, allowed, collisionReturnSpeed * dt);
 
-            transform.SetPositionAndRotation(smoothedPivot + backward * currentDistance, rotation);
+            Vector3 camPos = smoothedPivot + backward * currentDistance;
+            float minY = target.position.y + 0.5f;   // never let the camera dip under the feet/ground
+            if (camPos.y < minY) camPos.y = minY;
+            transform.SetPositionAndRotation(camPos, rotation);
         }
 
         private float ResolveCollisionDistance(Vector3 origin, Vector3 direction, float desired)

@@ -419,13 +419,21 @@ public static class PrototypeSandboxBuilder
 
     private static AnimationClip LoadClip(string path)
     {
+        // Pick the clip whose name matches the file (idle/run/jump); otherwise the longest non-preview clip.
+        string wanted = System.IO.Path.GetFileNameWithoutExtension(path).ToLowerInvariant();
         Object[] assets = AssetDatabase.LoadAllAssetsAtPath(path);
+        AnimationClip best = null;
         for (int i = 0; i < assets.Length; i++)
         {
             AnimationClip clip = assets[i] as AnimationClip;
-            if (clip && !clip.name.StartsWith("__preview__")) return clip;
+            if (!clip || clip.name.StartsWith("__preview__")) continue;
+            Debug.Log("Prototype: clip '" + clip.name + "' in " + path + " length " + clip.length.ToString("0.00") + "s");
+            if (clip.name.ToLowerInvariant().Contains(wanted)) return clip;
+            if (!best || clip.length > best.length) best = clip;
         }
-        return null;
+        if (!best || best.length < 0.05f)
+            Debug.LogWarning("Prototype: no usable animation clip found in " + path);
+        return best;
     }
 
     private static AnimatorController BuildPlayerAnimator()
