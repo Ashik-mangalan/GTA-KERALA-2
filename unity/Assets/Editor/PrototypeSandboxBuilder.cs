@@ -528,7 +528,7 @@ public static class PrototypeSandboxBuilder
         return controller;
     }
 
-    private static Bounds GetRendererBounds(GameObject root)
+    internal static Bounds GetRendererBounds(GameObject root)
     {
         Renderer[] renderers = root.GetComponentsInChildren<Renderer>();
         if (renderers.Length == 0) return new Bounds(root.transform.position, Vector3.one);
@@ -538,7 +538,7 @@ public static class PrototypeSandboxBuilder
     }
 
     /// <summary>Replaces imported (Built-in shader) materials with URP Lit copies so nothing renders pink.</summary>
-    private static void ConvertMaterialsToUrp(GameObject root, Texture2D baseMap)
+    internal static void ConvertMaterialsToUrp(GameObject root, Texture2D baseMap)
     {
         Renderer[] renderers = root.GetComponentsInChildren<Renderer>();
         for (int r = 0; r < renderers.Length; r++)
