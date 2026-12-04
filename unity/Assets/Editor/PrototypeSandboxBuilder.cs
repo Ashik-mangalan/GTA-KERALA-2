@@ -365,9 +365,10 @@ public static class PrototypeSandboxBuilder
             return;
         }
         ConfigureImporter(ModelRoot + "/Character/characterMedium.fbx", false, false);
-        ConfigureImporter(ModelRoot + "/Character/Animations/idle.fbx", true, true);
-        ConfigureImporter(ModelRoot + "/Character/Animations/run.fbx", true, true);
-        ConfigureImporter(ModelRoot + "/Character/Animations/jump.fbx", true, false);
+        Avatar characterAvatar = LoadAvatar(ModelRoot + "/Character/characterMedium.fbx");
+        ConfigureImporter(ModelRoot + "/Character/Animations/idle.fbx", true, true, characterAvatar);
+        ConfigureImporter(ModelRoot + "/Character/Animations/run.fbx", true, true, characterAvatar);
+        ConfigureImporter(ModelRoot + "/Character/Animations/jump.fbx", true, false, characterAvatar);
         asset = AssetDatabase.LoadAssetAtPath<GameObject>(ModelRoot + "/Character/characterMedium.fbx");   // reload after reimport
 
         Transform oldVisual = player.transform.Find("Visual");
@@ -391,6 +392,7 @@ public static class PrototypeSandboxBuilder
         Animator animator = model.GetComponent<Animator>();
         if (!animator) animator = model.AddComponent<Animator>();
         animator.applyRootMotion = false;
+        if (characterAvatar) animator.avatar = characterAvatar;
         AnimatorController controller = BuildPlayerAnimator();
         if (controller) animator.runtimeAnimatorController = controller;
         else Debug.LogWarning("Prototype: could not build the player Animator Controller; the character will stay in T-pose.");
@@ -402,12 +404,28 @@ public static class PrototypeSandboxBuilder
         so.ApplyModifiedPropertiesWithoutUndo();
     }
 
-    private static void ConfigureImporter(string path, bool animations, bool loop)
+    private static Avatar LoadAvatar(string path)
+    {
+        Object[] assets = AssetDatabase.LoadAllAssetsAtPath(path);
+        for (int i = 0; i < assets.Length; i++)
+        {
+            Avatar avatar = assets[i] as Avatar;
+            if (avatar) return avatar;
+        }
+        return null;
+    }
+
+    private static void ConfigureImporter(string path, bool animations, bool loop, Avatar sourceAvatar = null)
     {
         ModelImporter importer = AssetImporter.GetAtPath(path) as ModelImporter;
         if (!importer) return;
         importer.animationType = ModelImporterAnimationType.Generic;
         importer.importAnimation = animations;
+        if (animations && sourceAvatar)
+        {
+            importer.avatarSetup = ModelImporterAvatarSetup.CopyFromOther;
+            importer.sourceAvatar = sourceAvatar;
+        }
         if (animations)
         {
             ModelImporterClipAnimation[] clips = importer.defaultClipAnimations;
@@ -428,12 +446,39 @@ public static class PrototypeSandboxBuilder
             AnimationClip clip = assets[i] as AnimationClip;
             if (!clip || clip.name.StartsWith("__preview__")) continue;
             Debug.Log("Prototype: clip '" + clip.name + "' in " + path + " length " + clip.length.ToString("0.00") + "s");
-            if (clip.name.ToLowerInvariant().Contains(wanted)) return clip;
+            if (clip.name.ToLowerInvariant().Contains(wanted)) { best = clip; break; }
             if (!best || clip.length > best.length) best = clip;
         }
         if (!best || best.length < 0.05f)
+        {
             Debug.LogWarning("Prototype: no usable animation clip found in " + path);
-        return best;
+            return null;
+        }
+        return CloneWithoutScale(best, wanted);
+    }
+
+    // The Kenney clips key bone scale; that fights the model's own scale and can blow the character up.
+    // Copy every curve except local scale into a clip we own.
+    private static AnimationClip CloneWithoutScale(AnimationClip source, string name)
+    {
+        EnsureFolder("Assets/Prototype", "Animations");
+        string assetPath = RootFolder + "/Animations/" + name + ".anim";
+        AssetDatabase.DeleteAsset(assetPath);
+        AnimationClip copy = new AnimationClip { name = name, frameRate = source.frameRate };
+        EditorCurveBinding[] bindings = AnimationUtility.GetCurveBindings(source);
+        int kept = 0;
+        for (int i = 0; i < bindings.Length; i++)
+        {
+            if (bindings[i].propertyName.StartsWith("m_LocalScale")) continue;
+            AnimationCurve curve = AnimationUtility.GetEditorCurve(source, bindings[i]);
+            if (curve == null) continue;
+            AnimationUtility.SetEditorCurve(copy, bindings[i], curve);
+            kept++;
+        }
+        AnimationUtility.SetAnimationClipSettings(copy, AnimationUtility.GetAnimationClipSettings(source));
+        AssetDatabase.CreateAsset(copy, assetPath);
+        Debug.Log("Prototype: built clip '" + name + "' with " + kept + " curves (of " + bindings.Length + "), length " + source.length.ToString("0.00") + "s");
+        return copy;
     }
 
     private static AnimatorController BuildPlayerAnimator()
