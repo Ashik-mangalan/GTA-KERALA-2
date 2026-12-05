@@ -50,6 +50,7 @@ namespace Prototype
         private bool sprintHeld;
         private bool keyboardSprint;
         private bool sprintingState;
+        private bool sprintAllowed = true;
         private Vector3 horizontalVelocity;
         private float verticalVelocity;
         private float lastGroundedTime = -10f;
@@ -89,6 +90,13 @@ namespace Prototype
         /// <summary>Sprint toggle button. Sprint cancels automatically when the character stops.</summary>
         public void ToggleSprint() => sprintToggled = !sprintToggled;
 
+        /// <summary>Lets an external system (e.g. stamina) forbid sprinting. Cancels any sprint toggle when disallowed.</summary>
+        public void SetSprintAllowed(bool allowed)
+        {
+            sprintAllowed = allowed;
+            if (!allowed) sprintToggled = false;
+        }
+
         /// <summary>Jump button pressed. Buffered so slightly early presses still work.</summary>
         public void RequestJump() => lastJumpPressedTime = Time.time;
 
@@ -126,7 +134,7 @@ namespace Prototype
             bool hasInput = input.sqrMagnitude > 0.0004f;
             if (!hasInput) sprintToggled = false;
 
-            bool sprinting = hasInput && (sprintToggled || sprintHeld || keyboardSprint);
+            bool sprinting = sprintAllowed && hasInput && (sprintToggled || sprintHeld || keyboardSprint);
             if (sprinting != sprintingState)
             {
                 sprintingState = sprinting;

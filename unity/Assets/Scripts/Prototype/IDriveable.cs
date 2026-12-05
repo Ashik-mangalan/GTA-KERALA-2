@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace Prototype
@@ -21,6 +22,8 @@ namespace Prototype
         float CameraDistance { get; }
         /// <summary>Follow-camera pivot height while driving.</summary>
         float CameraHeight { get; }
+        /// <summary>Raised when the speed (km/h, rounded) changes; used by the speedometer.</summary>
+        event Action<float> OnSpeedChanged;
         /// <summary>True while a driver is inside.</summary>
         bool IsOccupied { get; }
 
