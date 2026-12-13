@@ -1,5 +1,6 @@
 #if UNITY_EDITOR
 using System.Collections.Generic;
+using Prototype;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -22,11 +23,12 @@ public static class PrototypeCityBuilder
     private const string ProfilePath = RootFolder + "/NeonPostFX.asset";
     private const string CarModelRoot = "Assets/Models/Kenney/Cars/";
 
-    private const float Pitch = 80f;      // distance between road centre lines
-    private const float BlockSize = 64f;  // city block (sidewalk + lots)
-    private const float RoadWidth = 16f;
-    private const int Half = 3;           // roads at -3..3, blocks between them (6 x 6)
-    private const float SlabTop = 0.18f;
+    // Layout lives in CityGrid so traffic and pedestrians use exactly the same numbers.
+    private const float Pitch = CityGrid.Pitch;          // distance between road centre lines
+    private const float BlockSize = CityGrid.BlockSize;  // city block (sidewalk + lots)
+    private const float RoadWidth = CityGrid.RoadWidth;
+    private const int Half = CityGrid.Half;              // roads at -3..3, blocks between them (6 x 6)
+    private const float SlabTop = CityGrid.SidewalkHeight;
 
     private static readonly Color[] NeonColors =
     {
